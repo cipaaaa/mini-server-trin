@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trin Portal - Polman Bandung</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #f8faff; font-family: 'Inter', sans-serif; }
+        .card { transition: all 0.3s ease; cursor: pointer; height: 100%; }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="flex flex-col items-center min-h-screen p-6">
+
+    <div class="text-center mt-10 mb-12">
+        <h1 class="text-6xl font-bold text-blue-600 mb-4">Trin Portal</h1>
+        <p class="text-gray-600 text-xl max-w-2xl mx-auto">
+            Your one-stop dashboard for student services and technology tools.<br>
+            Akses semua layanan kampus dalam satu portal terpadu.<br><br>
+            <span class="text-blue-500 font-bold bg-blue-50 px-4 py-2 rounded-lg shadow-sm border border-blue-100">
+                IP Server Aktif: <span id="current-ip"></span>
+            </span>
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-6xl">
+
+        <div onclick="openApp(3001)" class="card bg-white p-8 rounded-2xl shadow-lg text-center border border-gray-100">
+            <div class="mb-4 flex justify-center text-blue-500">
+                <svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">Trin Monitor</h2>
+            <p class="text-gray-500 text-sm">Status Uptime Kuma secara real-time.</p>
+        </div>
+
+        <div onclick="openApp(8082)" class="card bg-white p-8 rounded-2xl shadow-lg text-center border border-gray-100">
+            <div class="mb-4 flex justify-center text-green-500">
+                <svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9"></path></svg>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">Trin Panel</h2>
+            <p class="text-gray-500 text-sm">Pengaturan layanan web dan domain.</p>
+        </div>
+
+        <div onclick="openApp(8080)" class="card bg-white p-8 rounded-2xl shadow-lg text-center border border-gray-100">
+            <div class="mb-4 flex justify-center text-purple-500">
+                <svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path></svg>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">Trin Files</h2>
+            <p class="text-gray-500 text-sm">Akses penyimpanan file digital aman.</p>
+        </div>
+	
+	<div onclick="openApp(5004)" class="card bg-white p-8 rounded-2xl shadow-lg text-center border border-gray-100" >
+    <div class="mb-4 flex justify-center text-orange-500">
+        <svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 00-2 2z"></path>
+        </svg>
+    </div>
+    <h2 class="text-2xl font-bold text-orange-500">Trin Calendar</h2>
+    <p class="text-sm text-gray-400 mt-2">Akses Calendar Digital</p>
+</div>
+
+
+        <div onclick="openApp(5008)" class="card bg-white p-8 rounded-2xl shadow-lg text-center border border-gray-100">
+            <div class="mb-4 flex justify-center text-yellow-500">
+                <svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">Trin Note</h2>
+            <p class="text-gray-500 text-sm">Akses menyimpan catatan digital dengan aman</p>
+        </div>
+
+        <div onclick="openApp(5007)" class="card bg-white p-8 rounded-2xl shadow-lg text-center border border-gray-100">
+            <div class="mb-4 flex justify-center text-red-500">
+                <svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">Trin Speedtest</h2>
+            <p class="text-gray-500 text-sm">Akses untuk Speedtest</p>
+        </div>
+
+    </div>
+
+    <p class="mt-20 text-gray-400 text-sm">Dikelola oleh: Prodi Teknologi Rekayasa Informatika Industri - Polman Bandung</p>
+
+    <script>
+        const host = window.location.hostname;
+        document.getElementById('current-ip').innerText = host;
+
+        function openApp(port) {
+            window.open('http://' + host + ':' + port, '_blank');
+        }
+    </script>
+</body>
+</html>
